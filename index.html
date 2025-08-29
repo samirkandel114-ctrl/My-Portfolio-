@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ePortfolio - Samir Kandel</title>
+
+  <!-- Bootstrap CSS CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f5f5f5;
+      overflow-x: hidden;
+    }
+    header {
+      background: #1a237e;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      position: relative;
+      animation: slideDown 1s ease-in-out;
+    }
+    header h1 {
+      margin: 0;
+    }
+    .auth-buttons {
+      position: absolute;
+      right: 20px;
+      top: 15px;
+    }
+    .auth-buttons button {
+      margin-left: 5px;
+    }
+    nav {
+      text-align: center;
+      background: #3949ab;
+      padding: 10px;
+      animation: fadeIn 1.2s ease-in;
+    }
+    nav a {
+      margin: 5px;
+      padding: 10px 15px;
+      background: #5c6bc0;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      display: inline-block;
+      transition: transform 0.3s;
+    }
+    nav a:hover {
+      background: #ff9800;
+      transform: scale(1.1);
+    }
+    section {
+      display: none;
+      padding: 40px;
+      min-height: 70vh;
+      animation: fadeIn 1s ease-in;
+    }
+    section.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideDown {
+      from { transform: translateY(-100%); }
+      to { transform: translateY(0); }
+    }
+    .example {
+      margin: 20px auto;
+      padding: 20px;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      max-width: 700px;
+      animation: fadeIn 1.5s ease-in;
+    }
+    .example code {
+      display: block;
+      background: #eee;
+      padding: 10px;
+      margin-top: 10px;
+      white-space: pre-wrap;
+    }
+    table {
+      width: 100%;
+      margin-top: 15px;
+      border-collapse: collapse;
+      text-align: center;
+    }
+    table th, table td {
+      border: 1px solid #999;
+      padding: 8px;
+    }
+    table th {
+      background: #3949ab;
+      color: white;
+    }
+    .form-popup {
+      display: none;
+      position: fixed;
+      top: 20%;
+      left: 50%;
+      transform: translate(-50%, -20%);
+      border: 2px solid #333;
+      background: #fff;
+      padding: 20px;
+      z-index: 1000;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      animation: fadeIn 0.6s ease-in-out;
+    }
+    footer {
+      background: #1a237e;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      animation: slideDown 1.5s ease-in-out;
+    }
+    footer a {
+      color: white;
+      margin: 0 12px;
+      font-size: 1.6rem;
+      display: inline-block;
+      transition: color 0.3s, transform 0.3s;
+    }
+    footer a:hover {
+      color: #ff9800;
+      transform: scale(1.2);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <h1>Samir Kandel - ePortfolio</h1>
+    <h3>Junior Full Stack Developer</h3>
+    <div class="auth-buttons">
+      <button class="btn btn-success btn-sm" onclick="toggleForm('loginForm')">Login</button>
+      <button class="btn btn-primary btn-sm" onclick="toggleForm('registerForm')">Register</button>
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav>
+    <a href="#" onclick="showPage('home')">Home</a>
+    <a href="#" onclick="showPage('about')">About Me</a>
+    <a href="#" onclick="showPage('fullstack')">Full Stack</a>
+    <a href="#" onclick="showPage('html')">HTML</a>
+    <a href="#" onclick="showPage('css')">CSS</a>
+    <a href="#" onclick="showPage('bootstrap')">Bootstrap</a>
+    <a href="#" onclick="showPage('js')">JavaScript</a>
+  </nav>
+
+  <!-- Home Page -->
+  <section id="home" class="active">
+    <h2>Welcome to My ePortfolio</h2>
+    <p>
+      Hello! I’m <strong>Samir Kandel</strong>, a passionate Junior Full Stack Developer.  
+      This ePortfolio showcases my skills and learning journey in web development, including HTML, CSS, JavaScript, Bootstrap, and full stack concepts.  
+      Use the navigation above to explore different sections.
+    </p>
+  </section>
+
+  <!-- About Me Page -->
+  <section id="about">
+    <h2>About Me</h2>
+    <p>
+      I am a motivated developer who loves building interactive and responsive web applications.  
+      My focus is on writing clean, efficient code and creating user-friendly designs.  
+      I enjoy learning new technologies and continuously improving my skills.
+    </p>
+    <p>
+      <strong>Skills:</strong> HTML, CSS, JavaScript, Bootstrap, Node.js, MongoDB, Python.  
+      <br>
+      <strong>Interests:</strong> Web Development, UI/UX Design, and exploring new tech tools.
+    </p>
+  </section>
+
+  <!-- Full Stack Page -->
+  <section id="fullstack">
+    <h2>What is Full Stack Development?</h2>
+    <p>
+      Full Stack Development is the process of building complete web applications by handling both the 
+      <strong>front-end</strong> (what users see) and the <strong>back-end</strong> (the logic, server, and database). 
+      A full stack developer has the ability to design beautiful interfaces, manage server-side operations, and 
+      integrate with databases. This makes them versatile problem solvers who can take a project from 
+      concept to deployment without needing separate specialists for each layer.
+    </p>
+    <div class="example">
+      <h3>Key Technologies:</h3>
+      <table>
+        <tr><th>Layer</th><th>Technologies</th></tr>
+        <tr><td>Front-End</td><td>HTML, CSS, JavaScript, React</td></tr>
+        <tr><td>Back-End</td><td>Node.js, PHP, Python, Java</td></tr>
+        <tr><td>Database</td><td>MySQL, MongoDB, PostgreSQL</td></tr>
+      </table>
+      <h3>Example:</h3>
+      <code>
+        Front-end: User login form (HTML, CSS, JS)<br>
+        Back-end: API in Node.js that verifies login<br>
+        Database: MongoDB storing user credentials
+      </code>
+    </div>
+  </section>
+
+  <!-- HTML Page -->
+  <section id="html">
+    <h2>HTML</h2>
+    <p>
+      HTML (HyperText Markup Language) is the standard language for creating webpages. 
+      It provides the <strong>structure</strong> of a website by defining elements such as text, 
+      headings, links, images, lists, and tables. Without HTML, a website has no skeleton — it’s the 
+      foundation upon which styling (CSS) and interactivity (JavaScript) are added. HTML is easy to 
+      learn and forms the first step for any web developer.
+    </p>
+    <div class="example">
+      <h3>Basic Elements:</h3>
+      <table>
+        <tr><th>Tag</th><th>Description</th></tr>
+        <tr><td>&lt;h1&gt;–&lt;h6&gt;</td><td>Headings</td></tr>
+        <tr><td>&lt;p&gt;</td><td>Paragraph</td></tr>
+        <tr><td>&lt;a&gt;</td><td>Hyperlink</td></tr>
+        <tr><td>&lt;img&gt;</td><td>Image</td></tr>
+      </table>
+      <h3>Example:</h3>
+      <code>
+        &lt;h2&gt;My Portfolio&lt;/h2&gt;<br>
+        &lt;p&gt;Welcome to my personal website!&lt;/p&gt;
+      </code>
+      <h3>Output:</h3>
+      <h2>My Portfolio</h2>
+      <p>Welcome to my personal website!</p>
+    </div>
+  </section>
+
+  <!-- CSS Page -->
+  <section id="css">
+    <h2>CSS</h2>
+    <p>
+      CSS (Cascading Style Sheets) is used to style HTML elements and make websites visually appealing. 
+      It allows developers to set colors, fonts, layouts, and even animations. With CSS, we can create 
+      <strong>responsive designs</strong> that look good on mobile, tablet, and desktop. CSS is divided into 
+      inline, internal, and external styles, and modern developers often use frameworks like Bootstrap 
+      or preprocessors like SASS for efficiency.
+    </p>
+    <div class="example">
+      <h3>Common CSS Properties:</h3>
+      <table>
+        <tr><th>Property</th><th>Use</th></tr>
+        <tr><td>color</td><td>Sets text color</td></tr>
+        <tr><td>background-color</td><td>Sets background color</td></tr>
+        <tr><td>margin/padding</td><td>Controls spacing</td></tr>
+        <tr><td>font-size</td><td>Controls text size</td></tr>
+      </table>
+      <h3>Example:</h3>
+      <code>
+        h1 { color: red; text-align: center; }<br>
+        p { font-size: 18px; line-height: 1.5; }
+      </code>
+      <h3>Output:</h3>
+      <h1 style="color:red; text-align:center;">CSS Styled Heading</h1>
+      <p style="font-size:18px; line-height:1.5;">This is a styled paragraph with CSS.</p>
+    </div>
+  </section>
+
+  <!-- Bootstrap Page -->
+  <section id="bootstrap">
+    <h2>Bootstrap Framework</h2>
+    <p>
+      Bootstrap is a popular CSS framework that simplifies web development by providing 
+      <strong>pre-designed components</strong> like buttons, forms, modals, navigation bars, and a 
+      <strong>grid system</strong> for responsive layouts. It helps developers build modern, 
+      mobile-friendly websites quickly without writing too much custom CSS. Bootstrap is especially 
+      useful for prototypes, portfolio websites, and business applications.
+    </p>
+    <div class="example">
+      <h3>Bootstrap Components:</h3>
+      <table>
+        <tr><th>Component</th><th>Purpose</th></tr>
+        <tr><td>btn</td><td>Styled buttons</td></tr>
+        <tr><td>form-control</td><td>Styled inputs</td></tr>
+        <tr><td>navbar</td><td>Navigation bar</td></tr>
+        <tr><td>card</td><td>Content containers</td></tr>
+      </table>
+      <h3>Example:</h3>
+      <code>
+        &lt;button class="btn btn-success" onclick="showBootstrapAlert()"&gt;Click Me&lt;/button&gt;<br>
+        &lt;div id="bs-alert" class="alert alert-warning mt-2 d-none"&gt;This is a Bootstrap alert!&lt;/div&gt;
+      </code>
+      <h3>Output:</h3>
+      <button class="btn btn-success" onclick="showBootstrapAlert()">Click Me</button>
+      <div id="bs-alert" class="alert alert-warning mt-2 d-none">This is a Bootstrap alert!</div>
+    </div>
+  </section>
+
+  <!-- JavaScript Page -->
+  <section id="js">
+    <h2>JavaScript</h2>
+    <p>
+      JavaScript is a powerful programming language that brings <strong>interactivity</strong> to websites. 
+      It can dynamically update content, validate forms, create animations, and communicate with servers 
+      using APIs. JavaScript is the backbone of modern web development, enabling advanced frameworks 
+      like React, Angular, and Vue. Without JavaScript, most websites would be static and boring.
+    </p>
+    <div class="example">
+      <h3>JavaScript Functions:</h3>
+      <table>
+        <tr><th>Function</th><th>Purpose</th></tr>
+        <tr><td>alert()</td><td>Displays a popup message</td></tr>
+        <tr><td>getElementById()</td><td>Accesses an element</td></tr>
+        <tr><td>innerHTML</td><td>Changes content of an element</td></tr>
+        <tr><td>addEventListener()</td><td>Adds event handling</td></tr>
+      </table>
+      <h3>Example:</h3>
+      <code>
+        &lt;button onclick="document.getElementById('demo').innerHTML='Hello JavaScript!'"&gt;Click Me&lt;/button&gt;<br>
+        &lt;p id="demo"&gt;&lt;/p&gt;
+      </code>
+      <h3>Output:</h3>
+      <button onclick="document.getElementById('demo').innerHTML='Hello JavaScript!'">Click Me</button>
+      <p id="demo"></p>
+    </div>
+  </section>
+
+  <!-- Login Form -->
+  <div id="loginForm" class="form-popup">
+    <h3>Login</h3>
+    <input type="text" placeholder="Username" class="form-control mb-2">
+    <input type="password" placeholder="Password" class="form-control mb-2">
+    <button class="btn btn-success">Login</button>
+    <button class="btn btn-danger" onclick="toggleForm('loginForm')">Close</button>
+  </div>
+
+  <!-- Register Form -->
+  <div id="registerForm" class="form-popup">
+    <h3>Register</h3>
+    <input type="text" placeholder="Username" class="form-control mb-2">
+    <input type="email" placeholder="Email" class="form-control mb-2">
+    <input type="password" placeholder="Password" class="form-control mb-2">
+    <button class="btn btn-primary">Register</button>
+    <button class="btn btn-danger" onclick="toggleForm('registerForm')">Close</button>
+  </div>
+
+  <!-- Footer with Social Media -->
+  <footer>
+    <p>Connect with me:</p>
+    <a href="https://youtube.com" target="_blank"><i class="bi bi-youtube"></i></a>
+    <a href="https://facebook.com" target="_blank"><i class="bi bi-facebook"></i></a>
+    <a href="https://instagram.com" target="_blank"><i class="bi bi-instagram"></i></a>
+    <a href="https://twitter.com" target="_blank"><i class="bi bi-twitter"></i></a>
+    <a href="https://wa.me/1234567890" target="_blank"><i class="bi bi-whatsapp"></i></a>
+    <p>&copy; 2025 Samir Kandel. All Rights Reserved.</p>
+  </footer>
+
+  <!-- Bootstrap JS CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Page Switching + Form Toggle -->
+  <script>
+    function showPage(pageId) {
+      document.querySelectorAll("section").forEach(sec => sec.classList.remove("active"));
+      document.getElementById(pageId).classList.add("active");
+    }
+    function toggleForm(formId) {
+      const form = document.getElementById(formId);
+      form.style.display = (form.style.display === "block") ? "none" : "block";
+    }
+    // Bootstrap Click Me button function
+    function showBootstrapAlert() {
+      const alertBox = document.getElementById("bs-alert");
+      alertBox.classList.toggle("d-none"); // toggles show/hide
+    }
+  </script>
+
+</body>
+</html>
